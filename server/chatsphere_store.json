@@ -1,0 +1,104 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "email": "alice@example.com",
+      "password_hash": "$2a$10$a6YDX77w2ya1vQ8FhMBDY.g2SFTG98nHkRBm2CVKYaOjXbgzF8Qe6",
+      "profile_photo": "",
+      "bio": "Hey there! I am using ChatSphere.",
+      "is_online": 0,
+      "last_seen": "2026-07-29T07:48:38.323Z",
+      "created_at": "2026-07-29T07:48:38.324Z"
+    },
+    {
+      "id": 2,
+      "name": "Bob",
+      "email": "bob@example.com",
+      "password_hash": "$2a$10$Cu.fHDsbuS8sqKseNTG/q.p.kLIPL2uJLUG57k8Y/qZy47upK9nKW",
+      "profile_photo": "",
+      "bio": "Hey there! I am using ChatSphere.",
+      "is_online": 0,
+      "last_seen": "2026-07-29T07:48:38.418Z",
+      "created_at": "2026-07-29T07:48:38.418Z"
+    },
+    {
+      "id": 3,
+      "name": "Saloni",
+      "email": "salonisachindranathnarvekar@gmail.com",
+      "password_hash": "$2a$10$8gYEaEEITQGjE.TtbXt7UuYxJ47VfRzolTZKmwsR4yftZ6ITLxEFO",
+      "profile_photo": "",
+      "bio": "Hey there! I am using ChatSphere.",
+      "is_online": 0,
+      "last_seen": "2026-07-29T08:00:03.235Z",
+      "created_at": "2026-07-29T08:00:03.235Z"
+    },
+    {
+      "id": 4,
+      "name": "Madhura",
+      "email": "madhu@gmail.com",
+      "password_hash": "$2a$10$ukGGibRF4S3maqKNaFi4/u1o0u2JU5lmaL5WUVfOIuVWZ/EXjJZ6i",
+      "profile_photo": "",
+      "bio": "Hey there! I am using ChatSphere.",
+      "is_online": 0,
+      "last_seen": "2026-07-29T08:00:39.982Z",
+      "created_at": "2026-07-29T08:00:39.982Z"
+    }
+  ],
+  "conversations": [
+    {
+      "id": 1,
+      "type": "direct",
+      "name": null,
+      "avatar": null,
+      "created_by": 1,
+      "created_at": "2026-07-29T07:48:38.423Z"
+    }
+  ],
+  "conversation_members": [
+    {
+      "id": 1,
+      "conversation_id": 1,
+      "user_id": 1,
+      "joined_at": "2026-07-29T07:48:38.424Z"
+    },
+    {
+      "id": 2,
+      "conversation_id": 1,
+      "user_id": 2,
+      "joined_at": "2026-07-29T07:48:38.424Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "conversation_id": 1,
+      "sender_id": 1,
+      "message_text": "Hello Bob! Welcome to ChatSphere MCA Portfolio Application!",
+      "media_url": null,
+      "message_type": "text",
+      "created_at": "2026-07-29T07:48:38.428Z",
+      "sender_name": "Alice",
+      "sender_avatar": "",
+      "status": "sent"
+    }
+  ],
+  "message_status": [
+    {
+      "id": 1,
+      "message_id": 1,
+      "user_id": 2,
+      "status": "sent",
+      "updated_at": "2026-07-29T07:48:38.429Z"
+    }
+  ],
+  "blocked_users": [],
+  "autoIds": {
+    "users": 5,
+    "conversations": 2,
+    "conversation_members": 3,
+    "messages": 2,
+    "message_status": 2,
+    "blocked_users": 1
+  }
+}
