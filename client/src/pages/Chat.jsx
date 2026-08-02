@@ -13,6 +13,7 @@ export default function Chat() {
     const [activeConvId, setActiveConvId] = useState(null);
     const [messages, setMessages] = useState([]);
     const [typingUser, setTypingUser] = useState(null);
+    const [mobileShowSidebar, setMobileShowSidebar] = useState(true); // mobile nav state
 
     // Modal Visibility States
     const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -142,6 +143,12 @@ export default function Chat() {
         await fetchConversations();
         setActiveConvId(convId);
         setConversations(prev => prev.map(c => c.id === convId ? { ...c, unreadCount: 0 } : c));
+        setMobileShowSidebar(false); // hide sidebar on mobile when chat opens
+    };
+
+    const handleMobileBack = () => {
+        setMobileShowSidebar(true); // show sidebar on back press
+        setActiveConvId(null);
     };
 
     return (
@@ -156,6 +163,7 @@ export default function Chat() {
                     onOpenSearch={() => setIsSearchOpen(true)}
                     onOpenCreateGroup={() => setIsCreateGroupOpen(true)}
                     onOpenProfile={() => setIsProfileOpen(true)}
+                    mobileHidden={!mobileShowSidebar}
                 />
 
                 <ChatWindow 
@@ -164,6 +172,8 @@ export default function Chat() {
                     typingUser={typingUser}
                     onSendMessage={handleSendMessage}
                     onDeleteMessage={handleDeleteMessage}
+                    onMobileBack={handleMobileBack}
+                    mobileShowSidebar={mobileShowSidebar}
                 />
             </div>
 

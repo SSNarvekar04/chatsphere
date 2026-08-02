@@ -592,21 +592,58 @@ body {
   background: var(--text-muted);
 }
 
+/* Back button - only visible on mobile */
+.btn-back-mobile {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  margin-right: 4px;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.btn-back-mobile:hover {
+  background: var(--bg-hover);
+}
+
 /* Responsive Layout */
 @media (max-width: 768px) {
+  .chat-layout {
+    position: relative;
+    overflow: hidden;
+  }
+
   .sidebar {
     width: 100%;
+    min-width: 100%;
     position: absolute;
     z-index: 10;
     left: 0;
-    top: 64px;
-    height: calc(100vh - 64px);
-    display: flex;
+    top: 0;
+    height: 100%;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
   }
+
   .sidebar.hidden {
-    display: none;
+    transform: translateX(-100%);
+    pointer-events: none;
   }
+
   .chat-window {
     width: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+  }
+
+  .btn-back-mobile {
+    display: flex;
   }
 }

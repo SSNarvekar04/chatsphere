@@ -10,13 +10,14 @@ export default function Sidebar({
     onSelectConversation,
     onOpenSearch,
     onOpenCreateGroup,
-    onOpenProfile
+    onOpenProfile,
+    mobileHidden
 }) {
     const { user } = useAuth();
     const { onlineUsers } = useSocket();
 
     return (
-        <aside className="sidebar">
+        <aside className={`sidebar${mobileHidden ? ' hidden' : ''}`}>
             <div className="sidebar-header">
                 <div className="user-profile-bar">
                     <div 

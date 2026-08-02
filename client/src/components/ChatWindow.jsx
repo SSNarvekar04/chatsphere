@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ShieldAlert, Trash2, Check, CheckCheck, FileText, Image as ImageIcon, Users } from 'lucide-react';
+import { ShieldAlert, Trash2, Check, CheckCheck, FileText, Image as ImageIcon, Users, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
 import StatusBadge from './StatusBadge';
@@ -7,7 +7,7 @@ import TypingIndicator from './TypingIndicator';
 import MessageInput from './MessageInput';
 import { blockAPI, chatAPI } from '../services/api';
 
-export default function ChatWindow({ conversation, messages, typingUser, onSendMessage, onDeleteMessage }) {
+export default function ChatWindow({ conversation, messages, typingUser, onSendMessage, onDeleteMessage, onMobileBack, mobileShowSidebar }) {
     const { user } = useAuth();
     const { onlineUsers, socket } = useSocket();
     const messagesEndRef = useRef(null);
@@ -71,6 +71,13 @@ export default function ChatWindow({ conversation, messages, typingUser, onSendM
         <main className="chat-window">
             <div className="chat-header">
                 <div className="header-user">
+                    <button
+                        className="btn-back-mobile"
+                        onClick={onMobileBack}
+                        title="Back to conversations"
+                    >
+                        <ArrowLeft size={20} />
+                    </button>
                     <div className="avatar-wrapper">
                         {conversation.displayAvatar ? (
                             <img src={conversation.displayAvatar} alt={conversation.displayName} className="avatar" />
